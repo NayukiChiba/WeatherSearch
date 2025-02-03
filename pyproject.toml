@@ -10,3 +10,14 @@ ignore = ["E501"]
 quote-style = "double"
 indent-style = "space"
 line-ending = "auto"
+
+[project]
+name = "weathersearch"
+version = "0.1.0"
+description = "使用Python编写的天气查询工具，提供实时天气信息和预报功能。"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "python-dotenv>=1.2.2",
+    "requests>=2.32.5",
+]
