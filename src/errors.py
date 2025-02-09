@@ -11,3 +11,11 @@ class WeatherError(Exception):
 class ApiKeyError(WeatherError):
     """API密钥错误"""
     pass
+
+class NetworkError(WeatherError):
+    """网络错误"""
+    pass
+
+class ApiResponseError(WeatherError):
+    """API响应错误"""
+    pass
