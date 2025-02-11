@@ -4,7 +4,9 @@ config.py
 
 从.env文件中读取配置项
 """
+
 import os
+
 from dotenv import load_dotenv
 
 from src.errors import ApiKeyError
@@ -19,14 +21,15 @@ BASE_URL_FORECAST = "https://api.openweathermap.org/data/2.5/forecast"
 # 超时设置（秒）
 REQUEST_TIMEOUT = 10
 
-def getApiKey()->str:
+
+def getApiKey() -> str:
     """
     获取API密钥
     Return:
         str: API密钥
     Raises:
         ApiKeyError: 如果API密钥未设置或无效
-    
+
     """
     apiKey = os.getenv("OPENWEATHERMAP_API_KEY")
     if not apiKey:
