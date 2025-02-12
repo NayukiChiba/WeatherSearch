@@ -18,6 +18,7 @@ description = "使用Python编写的天气查询工具，提供实时天气信�
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "pre-commit>=4.5.1",
     "python-dotenv>=1.2.2",
     "requests>=2.32.5",
 ]
