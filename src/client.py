@@ -11,7 +11,7 @@ from src import config
 from src.errors import ApiResponseError, CityNotFoundError, NetworkError
 
 
-def fetchCurrentWeather(city: str) -> dict:
+def fetchCurrentWeather(city: str, lang: str = "zh_cn") -> dict:
     """
     获取当前天气信息
     Args:
@@ -22,8 +22,7 @@ def fetchCurrentWeather(city: str) -> dict:
         requests.RequestException: 请求失败时抛出
     """
     apiKey = config.getApiKey()
-    params = {"q": city, "appid": apiKey, "units": "metric", "lang": "zh_cn"}
-
+    params = {"q": city, "appid": apiKey, "units": "metric", "lang": lang}
     try:
         response = requests.get(
             config.BASE_URL_CURRENT, params=params, timeout=config.REQUEST_TIMEOUT
