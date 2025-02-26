@@ -6,10 +6,11 @@
 """
 
 from datetime import datetime
-from typing import Any
+
+from src.models import CurrentWeather, DailyForecast, ForecastResult
 
 
-def parseCurrentWeather(data: dict[str, Any]) -> dict[str, Any]:
+def parseCurrentWeather(data: dict) -> CurrentWeather:
     """
     解析实时天气数据
 
@@ -17,20 +18,20 @@ def parseCurrentWeather(data: dict[str, Any]) -> dict[str, Any]:
         data (dict): API 返回的原始 JSON
 
     Returns:
-        dict: 标准化后的天气信息
+        CurrentWeather: 标准化后的天气模型
     """
-    return {
-        "city": data["name"],
-        "country": data["sys"]["country"],
-        "temp": data["main"]["temp"],
-        "feels_like": data["main"]["feels_like"],
-        "humidity": data["main"]["humidity"],
-        "wind_speed": data["wind"]["speed"],
-        "description": data["weather"][0]["description"],
-    }
+    return CurrentWeather(
+        city=data["name"],
+        country=data["sys"]["country"],
+        temp=data["main"]["temp"],
+        feels_like=data["main"]["feels_like"],
+        humidity=data["main"]["humidity"],
+        wind_speed=data["wind"]["speed"],
+        description=data["weather"][0]["description"],
+    )
 
 
-def parseForecast(data: dict[str, Any], days: int = 3) -> list[dict[str, Any]]:
+def parseForecast(data: dict, days: int = 3) -> ForecastResult:
     """
     解析未来天气预报数据
 
@@ -42,7 +43,7 @@ def parseForecast(data: dict[str, Any], days: int = 3) -> list[dict[str, Any]]:
         days (int): 需要的预报天数
 
     Returns:
-        List[dict]: 每天天气信息的列表
+        ForecastResult: 预报结果模型
     """
     # 按日期分组
     dailyData: dict[str, list] = {}
@@ -53,7 +54,7 @@ def parseForecast(data: dict[str, Any], days: int = 3) -> list[dict[str, Any]]:
             dailyData[date] = []
         dailyData[date].append(item)
 
-    result = []
+    forecastDays = []
     # 只取前 days 天
     for date in sorted(dailyData.keys())[:days]:
         items = dailyData[date]
@@ -69,13 +70,13 @@ def parseForecast(data: dict[str, Any], days: int = 3) -> list[dict[str, Any]]:
         )
         description = noonItem["weather"][0]["description"]
 
-        result.append(
-            {
-                "date": date,
-                "temp_min": tempMin,
-                "temp_max": tempMax,
-                "description": description,
-            }
+        forecastDays.append(
+            DailyForecast(
+                date=date,
+                temp_min=tempMin,
+                temp_max=tempMax,
+                description=description,
+            )
         )
 
-    return result
+    return ForecastResult(city=data["city"]["name"], days=forecastDays)
