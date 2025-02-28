@@ -7,7 +7,7 @@
 import sys
 
 from src.cli import parseArgs
-from src.client import fetchCurrentWeather, fetchForecast
+from src.client import WeatherClient
 from src.errors import WeatherError
 from src.formatter import formatCurrentWeather, formatForecast
 from src.parser import parseCurrentWeather, parseForecast
@@ -16,17 +16,18 @@ from src.parser import parseCurrentWeather, parseForecast
 def main():
     """主函数"""
     args = parseArgs()
+    client = WeatherClient(lang=args.lang)
 
     try:
         # 获取并打印实时天气
-        rawCurrent = fetchCurrentWeather(args.city, args.lang)
+        rawCurrent = client.fetchCurrentWeather(args.city)
         currentWeather = parseCurrentWeather(rawCurrent)
         print(formatCurrentWeather(currentWeather))
 
         # 获取并打印未来预报
-        rawForecast = fetchForecast(args.city, args.lang)
-        forecastList = parseForecast(rawForecast, args.days)
-        print(formatForecast(forecastList))
+        rawForecast = client.fetchForecast(args.city)
+        forecastResult = parseForecast(rawForecast, args.days)
+        print(formatForecast(forecastResult))
 
     except WeatherError as e:
         print(f"❌ 错误：{e}")
